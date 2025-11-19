@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEM for S1 - SAR Despeckling</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font for a clean, modern look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff; /* Pure white background */
+            scroll-behavior: smooth;
+        }
+        .text-huge {
+            font-size: clamp(2rem, 10vw, 5.5rem);
+            line-height: 1.1;
+        }
+        .gradient-text {
+            /* REFINED GRADIENT: Deeper, more complementary blues/teals */
+            background: linear-gradient(135deg, #6366f1, #0ea5e9, #22d3ee); /* Indigo to Sky Blue to Cyan */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .code-container {
+            /* Custom styling for the code block */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease;
+            border-radius: 0.75rem; /* Ensure rounded corners */
+            overflow: hidden; /* Important for inner content's rounded corners */
+        }
+        .code-container:hover {
+            transform: translateY(-2px);
+        }
+        /* Parallax Background Container */
+        .parallax-bg-container {
+            /* CORRECTED IMAGE PATH */
+            background-image: url('mean.jpg'); 
+            background-size: cover;
+            background-position: top center; 
+            z-index: 0;
+            will-change: transform; /* Performance optimization for parallax */
+        }
+        
+        /* New styles for the *internal* code fading effect */
+        .code-internal-container {
+            position: relative;
+            /* ADJUSTED HEIGHT: Pushed down to reveal more code */
+            max-height: 400px; 
+            overflow: hidden;
+            padding: 1.5rem; /* Inner padding for the code content */
+        }
+        .code-internal-fade-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px; /* Height of the fade effect */
+            /* Fades from the code background color (#111827 - bg-gray-900) to transparent */
+            background: linear-gradient(to top, rgba(17, 24, 39, 1) 30%, rgba(17, 24, 39, 0)); 
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 20px; 
+            pointer-events: none;
+        }
+        .fade-text {
+            pointer-events: all;
+            font-weight: 600;
+            color: #22d3ee; /* Cyan color for "Coming Soon" */
+            font-family: 'Inter', sans-serif;
+            font-size: 1.5rem; /* Larger font size */
+            letter-spacing: 0.1em; /* Spaced out letters */
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.7); /* Subtle glow */
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <!-- 
+        The background container is fixed and covers the entire viewport, providing the parallax base.
+    --><div id="parallax-bg" class="fixed inset-0 parallax-bg-container z-0">
+         <!-- Dark overlay (opacity-30) for contrast --><div class="absolute inset-0 bg-black opacity-30"></div>
+    </div>
+
+    <!-- Hero Section: Dynamic Parallax Background and Scrolling Content --><section class="relative min-h-screen flex items-center pt-24 pb-24 z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-left w-full">
+            <!-- REFINED COLOR: Subtitle/Pill changed to a soft cyan --><p class="text-lg font-medium text-cyan-300 mb-4 tracking-wider uppercase">
+                Open Source SAR Processing
+            </p>
+            <!-- REFINED COLOR: Main H1 text is now pure white --><h1 class="text-huge font-extrabold tracking-tighter max-w-5xl text-white">
+                Global Expectation Maximization
+                <span class="gradient-text">for Sentinel-1 GRD.</span>
+            </h1>
+            <!-- REFINED COLOR: Intro paragraph is a slightly brighter off-white --><p class="mt-8 text-2xl text-gray-100 max-w-4xl font-light">
+                A rigorous statistical framework to model Sentinel-1 GRD as a <i>Gamma distribution</i> and return the optimal expected, noise-reduced image.
+            </p>
+        </div>
+    </section>
+
+    <!-- Code Preview and Announcement Section - Achieves "Snap Stick" look with stark contrast --><section class="relative z-10 pt-20 lg:pt-32 pb-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-extrabold text-gray-900">
+                    PyPI Package & Model Release.
+                </h2>
+                <p class="mt-4 text-xl text-gray-600">
+                    Integration will be simple and fast for your Python environment.
+                </p>
+            </div>
+
+            <!-- Stylized Code Block - Internal fade applied here --><div class="code-container bg-gray-900 text-white shadow-2xl">
+                <!-- Inner container to manage max height and overflow --><div class="code-internal-container">
+                    <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-2">
+                        <span class="text-sm font-medium text-blue-400">gem_s1.py</span>
+                        <span class="text-xs font-mono text-gray-400">Python v3.9+</span>
+                    </div>
+                    <pre class="text-sm font-mono whitespace-pre-wrap leading-relaxed">
+<span class="text-pink-400">import</span> numpy <span class="text-pink-400">as</span> np
+<span class="text-pink-400">from</span> gem_s1 <span class="text-pink-400">import</span> GlobalEM, <span class="text-yellow-400">GammaModel</span> <span class="text-gray-500"># Use GammaModel for model abstraction</span>
+
+<span class="text-gray-500"># --- 1. Import necessary components ---</span>
+<span class="text-gray-500"># We rely on numpy for data handling and GlobalEM for core logic.</span>
+
+<span class="text-gray-500"># --- 2. Load your intensity data (e.g., from GeoTIFF) ---</span>
+grd_data = np.load(<span class="text-green-400">'s1_intensity_frame.npy'</span>)
+<span class="text-gray-500"># Ensure the data is in the expected intensity format (not dB).</span>
+
+<span class="text-gray-500"># --- 3. Define the statistical model ---</span>
+<span class="text-gray-500"># The model assumes a Gamma distribution for Sentinel-1 GRD.</span>
+model = <span class="text-yellow-400">GammaModel</span>() <span class="text-gray-500"># Initialized without 'L' parameter</span>
+
+<span class="text-gray-500"># --- 4. Initialize and configure the processor (Fade Starts Here) ---</span>
+processor = GlobalEM(
+    image_data=grd_data,
+    <span class="text-yellow-400">model</span>=model,
+    tile_size=<span class="text-yellow-400">256</span>,
+    overlap=<span class="text-yellow-400">32</span>
+)
+
+<span class="text-gray-500"># --- 5. Execute EM and save the output (Fade Ends Here) ---</span>
+expected_image = processor.run(
+    max_iterations=<span class="text-yellow-400">20</span>, 
+    tolerance=<span class="text-yellow-400">5e-5</span>
+)
+<span class="text-gray-500"># Output is the optimal expected image (mu).</span>
+processor.save_output(expected_image, <span class="text-green-400">'despeckled_s1.tif'</span>)
+processor.cleanup_temp_files()
+
+<span class="text-gray-500"># Full documentation and advanced features will be available on PyPI!</span>
+</pre>
+                    <!-- The internal fading overlay --><div class="code-internal-fade-overlay">
+                        <span class="fade-text">Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer --><footer class="py-10 bg-white relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm text-gray-500">
+                &copy; 2024 GEM for S1. Built for the SAR community.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for custom Parallax Scroll Effect --><script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const parallaxBg = document.getElementById('parallax-bg');
+
+            /**
+             * Handles the scroll event to apply a subtle parallax effect
+             * to the background image, moving it slower than the foreground.
+             */
+            const handleScroll = () => {
+                const scrollY = window.scrollY;
+                
+                // Move the background container up at 50% of the scroll speed.
+                if (parallaxBg) {
+                    parallaxBg.style.transform = `translateY(${scrollY * 0.5}px)`;
+                }
+            };
+
+            // Attach the listener to the window
+            handleScroll();
+            window.addEventListener('scroll', handleScroll);
+        });
+    </script>
+
+</body>
+</html>
